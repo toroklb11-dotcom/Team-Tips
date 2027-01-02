@@ -123,12 +123,13 @@ function renderFund(){
   $("#recordFine").addEventListener("click",()=>{
     const amount=Number($("#debtAmount").value.replace(/\s/g,"").replace(",",".")); if(!Number.isFinite(amount)||amount<=0){toast(tr("invalid"));return;}
     const fine={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount,currency:state.currency,time:Date.now()};
-    p.fines.push(fine); log(`${p.avatar} ${p.name}: +${money(amount,state.currency)}`); save(); renderFund(); toast(tr("fineAdded"));
+    p.fines.push(fine); animateLogo(); log(`${p.avatar} ${p.name}: +${money(amount,state.currency)}`); save(); renderFund(); toast(tr("fineAdded"));
   });
   $("#undoFine").addEventListener("click",()=>{
     if(!p.fines.length)return; const f=p.fines.pop(); log(`${p.name}: −${money(f.amount,f.currency)} (undo)`); save(); renderFund(); toast(tr("fineUndone"));
   });
 }
+function animateLogo(){const l=$("#logo");if(!l)return;l.classList?.remove("feed");l.getBoundingClientRect?.();l.classList?.add("feed");}
 function renderHistory(){
   content.innerHTML=`<h2>${tr("history")}</h2>${state.history.length?state.history.map(h=>`<div class="history-item"><span>◷</span><span>${escapeHtml(h.message)}<div class="muted">${new Date(h.time).toLocaleString(locale())}</div></span></div>`).join(""):`<div class="empty">${tr("empty")}</div>`}`;
 }

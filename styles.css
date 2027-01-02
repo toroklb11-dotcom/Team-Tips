@@ -87,3 +87,20 @@ input:focus, select:focus { border-color:var(--gold); }
 .tabs[hidden], .icon-btn[hidden] { display:none; }
 .segment { flex-wrap:wrap; }
 .amounts { text-align:right; line-height:1.5; }
+.logo { display:block; flex:0 0 auto; border-radius:12px; }
+
+/* Logó animációk */
+.logo { overflow:visible; }
+.logo .coin-drop { opacity:0; }
+.logo .wallet { transform-box:fill-box; transform-origin:center bottom; }
+.logo.feed .coin-drop { animation:drop .6s ease-in; }
+.logo.feed .wallet { animation:jump 1.1s .55s ease-in-out; }
+@keyframes drop { from { opacity:1; transform:translateY(0); } to { opacity:1; transform:translateY(160px); } }
+@keyframes jump {
+  15% { transform:scale(1.18,.78); }
+  35% { transform:translateY(-90px) scale(.9,1.12) rotate(-12deg); }
+  55% { transform:scale(1.14,.84) rotate(0); }
+  70% { transform:translateY(-35px) rotate(10deg); }
+  85% { transform:scale(1.06,.94) rotate(-4deg); }
+}
+@media (prefers-reduced-motion:reduce) { .logo * { animation:none !important; } }
