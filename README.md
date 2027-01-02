@@ -1,12 +1,12 @@
-# Team Tips – telepíthető iPhone PWA
+# Team Tips V2 – telepíthető iPhone PWA
 
 ## Mi van ebben a csomagban?
 - Reszponzív Team Tips felület a korábban kialakított arculattal
 - Sötét/világos téma, magyar/angol nyelv
 - Játékosok hozzáadása és eltávolítása, avatarok
-- Büntetések rögzítése és utolsó büntetés visszavonása
-- HUF/EUR/USD pénznem és egyedi büntetési összeg
-- Korábbi büntetések megőrzik az eredeti összeget és pénznemet
+- Tartozások rögzítése és utolsó tartozás visszavonása
+- HUF/EUR/USD pénznem és egyedi tartozásösszeg
+- Korábbi tartozások megőrzik az eredeti összeget és pénznemet
 - Helyi mentés a böngészőben, előzmények
 - JSON biztonsági mentés export/import
 - PWA manifest és offline service worker
