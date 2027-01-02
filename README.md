@@ -2,7 +2,7 @@
 
 ## Mi van ebben a csomagban?
 - Reszponzív Team Tips felület a korábban kialakított arculattal
-- Sötét/világos téma, magyar/angol nyelv
+- Sötét/világos téma, magyar/angol/német nyelv, beállítás első indításkor
 - Játékosok hozzáadása és eltávolítása, avatarok
 - Tartozások rögzítése és utolsó tartozás visszavonása
 - HUF/EUR/USD pénznem és egyedi tartozásösszeg

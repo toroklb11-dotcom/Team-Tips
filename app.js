@@ -1,6 +1,6 @@
 const STORAGE_KEY = "team-tips-v1";
 const defaults = {
-  lang:"hu", theme:"dark", fineAmount:200, currency:"HUF", nextId:5,
+  lang:"hu", theme:"dark", setupDone:false, fineAmount:200, currency:"HUF", nextId:5,
   players:[
     {id:1,name:"Lackó",avatar:"👾",fines:[]},
     {id:2,name:"Peti",avatar:"🐸",fines:[]},
@@ -10,15 +10,17 @@ const defaults = {
   history:[]
 };
 let state = loadState();
-let page = "home", selectedPlayer = state.players[0]?.id ?? null, newAvatar = "👾";
+let page = state.setupDone ? "home" : "settings", selectedPlayer = state.players[0]?.id ?? null, newAvatar = "👾";
 const $ = s => document.querySelector(s);
 const content = $("#content");
 const currencies = {HUF:"Ft",EUR:"€",USD:"$"};
 const avatars = ["👾","🤡","🐸","👽","🦊","🐵","👻","🤖","🐙","🦖","🍄","🧌"];
 const translations = {
- hu:{tagline:"A társaságod kasszája.",home:"Főoldal",players:"Játékosok",fund:"Kassza",history:"Napló",settings:"Beállítások",footer:"Egy eszköz • Egy társaság • Egy kassza",total:"KÖZÖS KASSZA",ranking:"Ranglista",fines:"tartozás összesen",per:"alkalom",addPlayer:"Új játékos",playerName:"Játékos neve",add:"Hozzáadás",remove:"Eltávolít",selectPlayer:"Játékos kiválasztása",fine:"Tartozás rögzítése",undo:"Utolsó tartozás visszavonása",appearance:"Megjelenés",dark:"Sötét",light:"Világos",language:"Nyelv",amount:"Tartozás összege",currency:"Pénznem",save:"Mentés",empty:"Még nincs esemény.",noPlayers:"Még nincs játékos. Adj hozzá egyet!",confirmRemove:"Biztosan eltávolítod ezt a játékost? A hozzá tartozó előzmények is megmaradnak a naplóban.",saved:"Mentve!",added:"Játékos hozzáadva.",removed:"Játékos eltávolítva.",fineAdded:"Tartozás rögzítve.",fineUndone:"Utolsó tartozás visszavonva.",invalid:"Adj meg pozitív összeget.",backup:"Adatok exportálása",backupHelp:"Készíts biztonsági másolatot a játékosokról és az előzményekről.",import:"Biztonsági másolat visszaállítása",importConfirm:"A jelenlegi adatok lecserélődnek. Folytatod?",exported:"Biztonsági másolat letöltve.",imported:"Adatok visszaállítva.",currencyNote:"A korábban rögzített tartozások az eredeti összegükkel és pénznemükkel maradnak meg."},
- en:{tagline:"Your group's shared fund.",home:"Home",players:"Players",fund:"Fund",history:"History",settings:"Settings",footer:"One device • One group • One fund",total:"SHARED FUND",ranking:"Leaderboard",fines:"fines in total",per:"per occurrence",addPlayer:"Add player",playerName:"Player name",add:"Add player",remove:"Remove",selectPlayer:"Select player",fine:"Record fine",undo:"Undo last fine",appearance:"Appearance",dark:"Dark",light:"Light",language:"Language",amount:"Fine amount",currency:"Currency",save:"Save",empty:"No activity yet.",noPlayers:"No players yet. Add one!",confirmRemove:"Remove this player? Their existing history will remain in the log.",saved:"Saved!",added:"Player added.",removed:"Player removed.",fineAdded:"Fine recorded.",fineUndone:"Last fine undone.",invalid:"Enter a positive amount.",backup:"Export data",backupHelp:"Create a backup of players and activity.",import:"Restore backup",importConfirm:"Current data will be replaced. Continue?",exported:"Backup downloaded.",imported:"Data restored.",currencyNote:"Previously recorded fines keep their original amount and currency."}
+ hu:{tagline:"A társaságod kasszája.",home:"Főoldal",players:"Játékosok",fund:"Kassza",history:"Napló",settings:"Beállítások",footer:"Egy eszköz • Egy társaság • Egy kassza",total:"KÖZÖS KASSZA",ranking:"Ranglista",fines:"tartozás összesen",per:"alkalom",addPlayer:"Új játékos",playerName:"Játékos neve",add:"Hozzáadás",remove:"Eltávolít",selectPlayer:"Játékos kiválasztása",fine:"Tartozás rögzítése",undo:"Utolsó tartozás visszavonása",appearance:"Megjelenés",dark:"Sötét",light:"Világos",language:"Nyelv",amount:"Tartozás összege",currency:"Pénznem",save:"Mentés",empty:"Még nincs esemény.",noPlayers:"Még nincs játékos. Adj hozzá egyet!",confirmRemove:"Biztosan eltávolítod ezt a játékost? A hozzá tartozó előzmények is megmaradnak a naplóban.",saved:"Mentve!",added:"Játékos hozzáadva.",removed:"Játékos eltávolítva.",fineAdded:"Tartozás rögzítve.",fineUndone:"Utolsó tartozás visszavonva.",invalid:"Adj meg pozitív összeget.",backup:"Adatok exportálása",backupHelp:"Készíts biztonsági másolatot a játékosokról és az előzményekről.",import:"Biztonsági másolat visszaállítása",importConfirm:"A jelenlegi adatok lecserélődnek. Folytatod?",exported:"Biztonsági másolat letöltve.",imported:"Adatok visszaállítva.",welcome:"Üdv! Állítsd be az appot.",start:"Kezdés",currencyNote:"A korábban rögzített tartozások az eredeti összegükkel és pénznemükkel maradnak meg."},
+ en:{tagline:"Your group's shared fund.",home:"Home",players:"Players",fund:"Fund",history:"History",settings:"Settings",footer:"One device • One group • One fund",total:"SHARED FUND",ranking:"Leaderboard",fines:"fines in total",per:"per occurrence",addPlayer:"Add player",playerName:"Player name",add:"Add player",remove:"Remove",selectPlayer:"Select player",fine:"Record fine",undo:"Undo last fine",appearance:"Appearance",dark:"Dark",light:"Light",language:"Language",amount:"Fine amount",currency:"Currency",save:"Save",empty:"No activity yet.",noPlayers:"No players yet. Add one!",confirmRemove:"Remove this player? Their existing history will remain in the log.",saved:"Saved!",added:"Player added.",removed:"Player removed.",fineAdded:"Fine recorded.",fineUndone:"Last fine undone.",invalid:"Enter a positive amount.",backup:"Export data",backupHelp:"Create a backup of players and activity.",import:"Restore backup",importConfirm:"Current data will be replaced. Continue?",exported:"Backup downloaded.",imported:"Data restored.",welcome:"Welcome! Set up your app.",start:"Get started",currencyNote:"Previously recorded fines keep their original amount and currency."},
+ de:{tagline:"Die Kasse eurer Runde.",home:"Start",players:"Spieler",fund:"Kasse",history:"Verlauf",settings:"Einstellungen",footer:"Ein Gerät • Eine Runde • Eine Kasse",total:"GEMEINSAME KASSE",ranking:"Rangliste",fines:"Schulden insgesamt",per:"pro Mal",addPlayer:"Neuer Spieler",playerName:"Name des Spielers",add:"Hinzufügen",remove:"Entfernen",selectPlayer:"Spieler auswählen",fine:"Schuld eintragen",undo:"Letzte Schuld rückgängig machen",appearance:"Darstellung",dark:"Dunkel",light:"Hell",language:"Sprache",amount:"Betrag der Schuld",currency:"Währung",save:"Speichern",empty:"Noch keine Einträge.",noPlayers:"Noch keine Spieler. Füge einen hinzu!",confirmRemove:"Diesen Spieler wirklich entfernen? Seine Einträge bleiben im Verlauf.",saved:"Gespeichert!",added:"Spieler hinzugefügt.",removed:"Spieler entfernt.",fineAdded:"Schuld eingetragen.",fineUndone:"Letzte Schuld rückgängig gemacht.",invalid:"Gib einen positiven Betrag ein.",backup:"Daten exportieren",backupHelp:"Sichere Spieler und Verlauf.",import:"Sicherung wiederherstellen",importConfirm:"Die aktuellen Daten werden ersetzt. Fortfahren?",exported:"Sicherung heruntergeladen.",imported:"Daten wiederhergestellt.",currencyNote:"Früher eingetragene Schulden behalten Betrag und Währung.",welcome:"Willkommen! Stell die App ein.",start:"Los geht’s"}
 };
+function locale(){return {hu:"hu-HU",en:"en-US",de:"de-DE"}[state.lang] || "hu-HU";}
 function loadState(){
   try {
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -30,7 +32,7 @@ function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); applyT
 function tr(key){return translations[state.lang][key] || key;}
 function money(amount,currency){
   const symbol=currencies[currency] || currency;
-  const formatted=new Intl.NumberFormat(state.lang==="hu"?"hu-HU":"en-US",{maximumFractionDigits:2}).format(amount);
+  const formatted=new Intl.NumberFormat(locale(),{maximumFractionDigits:2}).format(amount);
   return currency==="HUF" ? `${formatted} ${symbol}` : `${symbol}${formatted}`;
 }
 function allTotals(){
@@ -42,6 +44,9 @@ function totalFineCount(){return state.players.reduce((n,p)=>n+p.fines.length,0)
 function applyTheme(){
   document.documentElement.dataset.theme=state.theme;
   document.documentElement.lang=state.lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));
+  $("#settingsBtn").title=tr("settings"); $("#settingsBtn").setAttribute("aria-label",tr("settings"));
+  $(".tabs").hidden=$("#settingsBtn").hidden=!state.setupDone;
   document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#171326":"#f6f3fb";
 }
 function toast(message){
@@ -118,11 +123,11 @@ function renderFund(){
   });
 }
 function renderHistory(){
-  content.innerHTML=`<h2>${tr("history")}</h2>${state.history.length?state.history.map(h=>`<div class="history-item"><span>◷</span><span>${escapeHtml(h.message)}<div class="muted">${new Date(h.time).toLocaleString(state.lang==="hu"?"hu-HU":"en-US")}</div></span></div>`).join(""):`<div class="empty">${tr("empty")}</div>`}`;
+  content.innerHTML=`<h2>${tr("history")}</h2>${state.history.length?state.history.map(h=>`<div class="history-item"><span>◷</span><span>${escapeHtml(h.message)}<div class="muted">${new Date(h.time).toLocaleString(locale())}</div></span></div>`).join(""):`<div class="empty">${tr("empty")}</div>`}`;
 }
 function renderSettings(){
   content.innerHTML=`
-    <h2>${tr("settings")}</h2>
+    <h2>${tr(state.setupDone?"settings":"welcome")}</h2>
     <div class="card setting-group"><h3>${tr("appearance")}</h3><div class="segment">
       <button class="btn ${state.theme==="dark"?"":"secondary"}" id="darkMode">🌙 ${tr("dark")}</button>
       <button class="btn ${state.theme==="light"?"":"secondary"}" id="lightMode">☀️ ${tr("light")}</button>
@@ -130,6 +135,7 @@ function renderSettings(){
     <div class="card setting-group"><h3>${tr("language")}</h3><div class="segment">
       <button class="btn ${state.lang==="hu"?"":"secondary"}" id="huLang">🇭🇺 Magyar</button>
       <button class="btn ${state.lang==="en"?"":"secondary"}" id="enLang">🇬🇧 English</button>
+      <button class="btn ${state.lang==="de"?"":"secondary"}" id="deLang">🇩🇪 Deutsch</button>
     </div></div>
     <div class="card setting-group">
       <h3>${tr("amount")}</h3>
@@ -146,7 +152,8 @@ function renderSettings(){
       <button class="btn secondary full" id="exportData">${tr("backup")}</button>
       <button class="btn secondary full" id="importData">${tr("import")}</button>
       <input id="importFile" type="file" accept="application/json,.json" hidden>
-    </div>`;
+    </div>
+    ${state.setupDone?"":`<button class="btn full" id="finishSetup">${tr("start")}</button>`}`;
   $("#darkMode").onclick=()=>{state.theme="dark";save();renderSettings();};
   $("#lightMode").onclick=()=>{state.theme="light";save();renderSettings();};
   $("#huLang").onclick=()=>{state.lang="hu";save();renderSettings();};
@@ -154,6 +161,13 @@ function renderSettings(){
   $("#saveSettings").onclick=()=>{
     const n=Number($("#fineAmount").value); if(!Number.isFinite(n)||n<=0){toast(tr("invalid"));return;}
     state.fineAmount=n;state.currency=$("#currency").value;save();renderSettings();toast(tr("saved"));
+  };
+  $("#deLang").onclick=()=>{state.lang="de";save();renderSettings();};
+  $("#fineAmount").onchange=e=>{const n=Number(e.target.value);if(Number.isFinite(n)&&n>0){state.fineAmount=n;save();}};
+  $("#currency").onchange=e=>{state.currency=e.target.value;save();};
+  if(!state.setupDone) $("#finishSetup").onclick=()=>{
+    const n=Number($("#fineAmount").value); if(!Number.isFinite(n)||n<=0){toast(tr("invalid"));return;}
+    state.fineAmount=n;state.setupDone=true;save();setPage("home");
   };
   $("#exportData").onclick=()=>{
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
@@ -165,7 +179,7 @@ function renderSettings(){
     try{
       const data=JSON.parse(await file.text());
       if(!Array.isArray(data.players)||!confirm(tr("importConfirm")))return;
-      state={...defaults,...data};save();selectedPlayer=state.players[0]?.id??null;render();toast(tr("imported"));
+      state={...defaults,...data,setupDone:true};save();selectedPlayer=state.players[0]?.id??null;render();toast(tr("imported"));
     }catch(err){toast("Invalid backup file");}
   };
 }
