@@ -118,3 +118,13 @@ input:focus, select:focus { border-color:var(--gold); }
 @keyframes wait { 0%,45%,100% { transform:none; } 58% { transform:scale(1.1,.88); } 74% { transform:translateY(-30px) scale(.95,1.06); } 88% { transform:scale(1.04,.96); } }
 @keyframes fill { from { width:0; } to { width:100%; } }
 @media (prefers-reduced-motion:reduce) { .splash-pig * { animation:none !important; } }
+
+/* Malac arculat */
+:root { --bg:#1f1636; --panel:#2c2049; --surface:#3b2b63; --text:#f7f3ff; --muted:#cdbfee; --gold:#c6b0ff; --line:#523d85; }
+:root[data-theme="light"] { --bg:#f1ebfb; --panel:#fff; --surface:#e5dbf8; --text:#36245c; --muted:#655489; --gold:#5f41ad; --line:#d8c9f4; }
+.hero, :root[data-theme="light"] .hero { background:#7c5cc6; color:#fff; box-shadow:0 12px 24px rgba(54,36,92,.22); }
+.hero .eyebrow, .hero .muted, :root[data-theme="light"] .hero .eyebrow, :root[data-theme="light"] .hero .muted { color:#fff; }
+.hero .amount-big, :root[data-theme="light"] .hero .amount-big { color:#ffe08a; }
+.btn:not(.secondary):not(.danger), :root[data-theme="light"] .btn:not(.secondary):not(.danger) { background:#7c5cc6; color:#fff; box-shadow:0 2px 0 #553a99; }
+:root[data-theme="light"] .tab.active { color:#fff; background:#7c5cc6; }
+input:focus, select:focus { border-color:#9b7be0; }

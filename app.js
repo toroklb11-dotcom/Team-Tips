@@ -48,7 +48,7 @@ function applyTheme(){
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));
   $("#settingsBtn").title=tr("settings"); $("#settingsBtn").setAttribute("aria-label",tr("settings"));
   $(".tabs").hidden=$("#settingsBtn").hidden=!state.setupDone;
-  document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#171326":"#f6f3fb";
+  document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#1f1636":"#f1ebfb";
 }
 function toast(message){
   const el=$("#toast"); el.textContent=message; el.classList.add("show");
