@@ -148,3 +148,13 @@ input:focus, select:focus { border-color:#9b7be0; }
 @keyframes burst { 0% { opacity:1; } 100% { opacity:0; transform:translate(var(--x),var(--y)); } }
 @keyframes smashOut { to { opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .content.enter > *, .hero.bump .amount-big { animation:none; } }
+
+/* Bökdösés */
+.logo { cursor:pointer; }
+.logo.poke .wallet { animation:wiggle .6s ease-in-out; }
+@keyframes wiggle { 15% { transform:scale(1.15,.82); } 35% { transform:rotate(-16deg); } 55% { transform:rotate(14deg); } 75% { transform:rotate(-8deg); } }
+.oink { position:fixed; z-index:6; pointer-events:none; font-weight:900; font-size:13px; color:var(--gold); animation:oink .9s ease-out forwards; }
+.oink span { position:absolute; left:34px; top:0; width:16px; height:16px; border-radius:50%; background:#ffd25e; box-shadow:inset 0 0 0 3px #d99f1f; animation:hop .9s ease-in forwards; }
+@keyframes oink { 70% { opacity:1; } 100% { opacity:0; transform:translateY(12px); } }
+@keyframes hop { 35% { transform:translate(14px,-24px); } 100% { transform:translate(30px,40px); } }
+@media (prefers-reduced-motion:reduce) { .oink span { display:none; } }

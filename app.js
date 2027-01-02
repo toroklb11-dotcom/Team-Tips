@@ -87,16 +87,17 @@ function renderHome(){
   const totals=allTotals();
   const totalBlocks=Object.entries(totals).filter(([,v])=>v>0);
   const order=[state.currency,...Object.keys(currencies).filter(c=>c!==state.currency)];
-  const ranking=[...state.players].sort((a,b)=>{const x=playerTotals(a),y=playerTotals(b);for(const c of order){if(x[c]!==y[c])return y[c]-x[c];}return 0;});
+  const ranking=[...state.players].sort((a,b)=>{const x=playerTotals(a),y=playerTotals(b);for(const c of order){if(x[c]!==y[c])return x[c]-y[c];}return 0;});
   content.innerHTML=`
     <div class="hero"><div class="eyebrow">${tr("total")}</div>
-      ${totalBlocks.length?totalBlocks.map(([c,v])=>`<div class="amount-big">${money(v,c)}</div>`).join(""):`<div class="amount-big">${money(0,state.currency)}</div>`}
+      ${totalBlocks.length?totalBlocks.map(([c,v])=>`<div class="amount-big" data-v="${v}" data-c="${c}">${money(v,c)}</div>`).join(""):`<div class="amount-big" data-v="0" data-c="${state.currency}">${money(0,state.currency)}</div>`}
       <div class="muted">${totalFineCount()} ${tr("fines")}</div>
     </div>
     <h2>${tr("ranking")}</h2>
-    ${ranking.length?ranking.map((p,i)=>`<div class="card row"><span class="rank">${i+1}.</span><span class="avatar">${p.avatar}</span><span class="name">${escapeHtml(p.name)}</span><span class="money amounts">${Object.entries(playerTotals(p)).filter(([,v])=>v>0).map(([c,v])=>money(v,c)).join("<br>") || money(0,state.currency)}</span></div>`).join(""):`<div class="empty">${tr("noPlayers")}</div>`}
+    ${ranking.length?ranking.map((p,i)=>`<div class="card row" data-id="${p.id}"><span class="rank">${isKing(p,ranking[0])?"👑":i+1+"."}</span><span class="avatar">${p.avatar}</span><span class="name">${escapeHtml(p.name)}</span><span class="money amounts">${Object.entries(playerTotals(p)).filter(([,v])=>v>0).map(([c,v])=>money(v,c)).join("<br>") || money(0,state.currency)}</span></div>`).join(""):`<div class="empty">${tr("noPlayers")}</div>`}
     <button class="btn danger full" id="resetAll" ${totalFineCount()?"":"disabled"}>${tr("resetAll")}</button>
   `;
+  countUp("home"); swapRanks(ranking);
   $("#resetAll").onclick=()=>{
     if(!confirm(tr("reset1")))return;
     state.players.forEach(p=>p.fines=[]); log(tr("resetDone")); save(); renderHome(); toast(tr("resetDone")); breakPig();
@@ -130,13 +131,14 @@ function renderFund(){
     <h2>${tr("fund")}</h2>
     <div class="field"><label for="playerSelect">${tr("selectPlayer")}</label><select id="playerSelect">${state.players.map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${x.avatar} ${escapeHtml(x.name)}</option>`).join("")}</select></div>
     <div class="hero"><div class="eyebrow">${escapeHtml(p.name)}</div>
-      ${Object.entries(sums).filter(([,v])=>v>0).map(([c,v])=>`<div class="amount-big">${money(v,c)}</div>`).join("") || `<div class="amount-big">${money(0,state.currency)}</div>`}
+      ${Object.entries(sums).filter(([,v])=>v>0).map(([c,v])=>`<div class="amount-big" data-v="${v}" data-c="${c}">${money(v,c)}</div>`).join("") || `<div class="amount-big" data-v="0" data-c="${state.currency}">${money(0,state.currency)}</div>`}
       <div class="muted">${p.fines.length} ${tr("fines")}</div>
     </div>
     <div class="card"><div class="field"><label for="debtAmount">${tr("amount")} (${currencies[state.currency]})</label><input id="debtAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
       <button class="btn full" id="recordFine">${tr("fine")}</button>
       <button class="btn secondary full" id="undoFine" ${p.fines.length?"":"disabled"}>${tr("undo")}</button>
     </div>`;
+  countUp("p"+p.id);
   $("#playerSelect").addEventListener("change",e=>{selectedPlayer=Number(e.target.value);renderFund();});
   $("#recordFine").addEventListener("click",()=>{
     const amount=Number($("#debtAmount").value.replace(/\s/g,"").replace(",",".")); if(!Number.isFinite(amount)||amount<=0){toast(tr("invalid"));return;}
@@ -147,7 +149,36 @@ function renderFund(){
     if(!p.fines.length)return; const f=p.fines.pop(); log(`${p.name}: −${money(f.amount,f.currency)} (undo)`); save(); renderFund(); toast(tr("fineUndone"));
   });
 }
-function animateLogo(){const l=$("#logo");if(!l)return;l.classList?.remove("feed");l.getBoundingClientRect?.();l.classList?.add("feed");}
+function animateLogo(){const l=$("#logo");if(!l)return;l.classList?.remove("poke");l.classList?.remove("feed");l.getBoundingClientRect?.();l.classList?.add("feed");}
+function isKing(p,first){const a=playerTotals(p),b=playerTotals(first);return Object.keys(currencies).every(c=>a[c]===b[c]);}
+const shownAmounts={}; let lastOrder=[];
+function countUp(scope){
+  content.querySelectorAll?.(".amount-big[data-v]").forEach(el=>{
+    const key=scope+el.dataset.c, to=Number(el.dataset.v), from=shownAmounts[key] ?? 0; shownAmounts[key]=to;
+    if(from===to || !window.requestAnimationFrame || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+    const start=performance.now();
+    const step=now=>{const t=Math.min((now-start)/800,1), value=from+(to-from)*(1-Math.pow(1-t,3));
+      el.textContent=money(t<1?Math.round(value):to,el.dataset.c); if(t<1)requestAnimationFrame(step);};
+    el.textContent=money(from,el.dataset.c); requestAnimationFrame(step);
+  });
+}
+function swapRanks(ranking){
+  const order=ranking.map(p=>p.id);
+  content.querySelectorAll?.(".card[data-id]").forEach((card,i)=>{
+    const old=lastOrder.indexOf(Number(card.dataset.id));
+    if(old<0 || old===i || !card.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+    const distance=(old-i)*(card.offsetHeight+11);
+    card.animate([{transform:`translateY(${distance}px)`},{transform:`translateY(${distance/2}px) scale(1.05)`},{transform:"none"}],{duration:750,delay:250,easing:"ease-in-out",fill:"backwards"});
+  });
+  lastOrder=order;
+}
+function poke(){
+  const logo=$("#logo"); logo.classList.remove("feed"); replay(logo,"poke");
+  const box=logo.getBoundingClientRect?.(); if(!box)return;
+  const pop=document.createElement("div"); pop.className="oink"; pop.textContent="Röf!"; pop.appendChild(document.createElement("span"));
+  pop.style.cssText=`left:${box.left+box.width/2}px;top:${box.bottom}px`;
+  document.body.appendChild(pop); setTimeout(()=>pop.remove(),900);
+}
 function renderHistory(){
   content.innerHTML=`<h2>${tr("history")}</h2>${state.history.length?state.history.map(h=>`<div class="history-item"><span>◷</span><span>${escapeHtml(h.message)}<div class="muted">${new Date(h.time).toLocaleString(locale())}</div></span></div>`).join(""):`<div class="empty">${tr("empty")}</div>`}`;
 }
@@ -205,6 +236,7 @@ function renderSettings(){
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function escapeAttr(s){return String(s).replace(/["&<>]/g,c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"}[c]));}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+$("#logo")?.addEventListener("click",poke);
 $("#settingsBtn").addEventListener("click",()=>setPage(page==="settings"?"home":"settings"));
 save();render();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
