@@ -55,7 +55,25 @@ function toast(message){
   clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),1900);
 }
 function log(message){state.history.unshift({message,time:Date.now()}); state.history=state.history.slice(0,250);}
-function setPage(next){page=next;render();}
+function setPage(next){page=next;render();replay(content,"enter");}
+function replay(el,name){if(!el?.classList)return;el.classList.remove(name);el.getBoundingClientRect?.();el.classList.add(name);}
+function breakPig(){
+  const source=$(".splash-pig");
+  if(!source?.cloneNode || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+  const box=document.createElement("div"); box.className="smash"; box.setAttribute("aria-hidden","true");
+  const shards=[["0 0,52% 0,45% 38%,56% 55%,0 48%",-120,-90,-50],["52% 0,100% 0,100% 45%,56% 55%,45% 38%",130,-80,45],
+    ["0 48%,56% 55%,43% 72%,50% 100%,0 100%",-110,170,-35],["56% 55%,100% 45%,100% 100%,50% 100%,43% 72%",115,180,40]];
+  shards.forEach(([points,x,y,r])=>{
+    const shard=document.createElement("div"); shard.className="shard";
+    shard.style.cssText=`clip-path:polygon(${points});--x:${x}px;--y:${y}px;--r:${r}deg`;
+    const pig=source.cloneNode(true); pig.querySelector(".coin-drop")?.parentNode.remove(); shard.appendChild(pig); box.appendChild(shard);
+  });
+  for(let i=0;i<14;i++){
+    const coin=document.createElement("span"), angle=i/14*Math.PI*2;
+    coin.style.cssText=`--x:${Math.cos(angle)*(110+i%3*35)}px;--y:${Math.sin(angle)*(110+i%3*35)+90}px`; box.appendChild(coin);
+  }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),2300);
+}
 function render(){
   applyTheme();
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
@@ -80,8 +98,8 @@ function renderHome(){
     <button class="btn danger full" id="resetAll" ${totalFineCount()?"":"disabled"}>${tr("resetAll")}</button>
   `;
   $("#resetAll").onclick=()=>{
-    if(!confirm(tr("reset1"))||!confirm(tr("reset2")))return;
-    state.players.forEach(p=>p.fines=[]); log(tr("resetDone")); save(); renderHome(); toast(tr("resetDone"));
+    if(!confirm(tr("reset1")))return;
+    state.players.forEach(p=>p.fines=[]); log(tr("resetDone")); save(); renderHome(); toast(tr("resetDone")); breakPig();
   };
 }
 function renderPlayers(){
@@ -123,7 +141,7 @@ function renderFund(){
   $("#recordFine").addEventListener("click",()=>{
     const amount=Number($("#debtAmount").value.replace(/\s/g,"").replace(",",".")); if(!Number.isFinite(amount)||amount<=0){toast(tr("invalid"));return;}
     const fine={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount,currency:state.currency,time:Date.now()};
-    p.fines.push(fine); animateLogo(); log(`${p.avatar} ${p.name}: +${money(amount,state.currency)}`); save(); renderFund(); toast(tr("fineAdded"));
+    p.fines.push(fine); animateLogo(); log(`${p.avatar} ${p.name}: +${money(amount,state.currency)}`); save(); renderFund(); replay($(".hero"),"bump"); toast(tr("fineAdded"));
   });
   $("#undoFine").addEventListener("click",()=>{
     if(!p.fines.length)return; const f=p.fines.pop(); log(`${p.name}: −${money(f.amount,f.currency)} (undo)`); save(); renderFund(); toast(tr("fineUndone"));

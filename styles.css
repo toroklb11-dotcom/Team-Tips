@@ -128,3 +128,23 @@ input:focus, select:focus { border-color:var(--gold); }
 .btn:not(.secondary):not(.danger), :root[data-theme="light"] .btn:not(.secondary):not(.danger) { background:#7c5cc6; color:#fff; box-shadow:0 2px 0 #553a99; }
 :root[data-theme="light"] .tab.active { color:#fff; background:#7c5cc6; }
 input:focus, select:focus { border-color:#9b7be0; }
+
+/* Elegáns mozgások */
+.btn, .tab, .icon-btn, .avatar-choice { transition:transform .12s, background-color .2s, color .2s; }
+.btn:not(:disabled):active, .tab:active, .icon-btn:active, .avatar-choice:active { transform:scale(.95); }
+.content.enter > * { animation:enter .35s ease-out backwards; }
+.content.enter > :nth-child(3) { animation-delay:.05s; }
+.content.enter > :nth-child(4) { animation-delay:.1s; }
+.content.enter > :nth-child(n+5) { animation-delay:.15s; }
+.hero.bump .amount-big { animation:bump .5s ease-out; transform-origin:left center; }
+@keyframes enter { from { opacity:0; transform:translateY(8px); } }
+@keyframes bump { 45% { transform:scale(1.12); } }
+.smash { position:fixed; inset:0; z-index:15; pointer-events:none; background:rgba(31,22,54,.75); animation:smashOut .4s 1.8s forwards; }
+.smash .shard, .smash .shard svg { position:absolute; width:240px; height:240px; }
+.smash .shard { left:calc(50% - 120px); top:calc(50% - 120px); animation:shatter 1.8s cubic-bezier(.3,0,.6,1) forwards; }
+.smash .shard svg .wallet { animation:none; }
+.smash span { position:absolute; left:calc(50% - 11px); top:50%; width:22px; height:22px; border-radius:50%; background:#ffd25e; box-shadow:inset 0 0 0 4px #d99f1f; opacity:0; animation:burst 1.2s .65s ease-out forwards; }
+@keyframes shatter { 8%,24% { transform:translateX(-9px) rotate(-3deg); } 16%,32% { transform:translateX(9px) rotate(3deg); } 38% { transform:none; opacity:1; } 100% { transform:translate(var(--x),var(--y)) rotate(var(--r)); opacity:0; } }
+@keyframes burst { 0% { opacity:1; } 100% { opacity:0; transform:translate(var(--x),var(--y)); } }
+@keyframes smashOut { to { opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .content.enter > *, .hero.bump .amount-big { animation:none; } }
