@@ -86,3 +86,4 @@ input:focus, select:focus { border-color:var(--gold); }
 :root[data-theme="light"] button:focus-visible { outline:3px solid #6b48b0; outline-offset:2px; }
 .tabs[hidden], .icon-btn[hidden] { display:none; }
 .segment { flex-wrap:wrap; }
+.amounts { text-align:right; line-height:1.5; }

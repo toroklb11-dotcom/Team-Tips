@@ -5,7 +5,7 @@
 - Sötét/világos téma, magyar/angol/német nyelv, beállítás első indításkor
 - Játékosok hozzáadása és eltávolítása, avatarok
 - Tartozások rögzítése és utolsó tartozás visszavonása
-- HUF/EUR/USD pénznem és egyedi tartozásösszeg
+- HUF/EUR/USD/GBP pénznem, tartozásonként egyedi összeg, teljes nullázás
 - Korábbi tartozások megőrzik az eredeti összeget és pénznemet
 - Helyi mentés a böngészőben, előzmények
 - JSON biztonsági mentés export/import

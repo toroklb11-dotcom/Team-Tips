@@ -13,12 +13,12 @@ let state = loadState();
 let page = state.setupDone ? "home" : "settings", selectedPlayer = state.players[0]?.id ?? null, newAvatar = "👾";
 const $ = s => document.querySelector(s);
 const content = $("#content");
-const currencies = {HUF:"Ft",EUR:"€",USD:"$"};
+const currencies = {HUF:"Ft",EUR:"€",USD:"$",GBP:"£"};
 const avatars = ["👾","🤡","🐸","👽","🦊","🐵","👻","🤖","🐙","🦖","🍄","🧌"];
 const translations = {
- hu:{tagline:"A társaságod kasszája.",home:"Főoldal",players:"Játékosok",fund:"Kassza",history:"Napló",settings:"Beállítások",footer:"Egy eszköz • Egy társaság • Egy kassza",total:"KÖZÖS KASSZA",ranking:"Ranglista",fines:"tartozás összesen",per:"alkalom",addPlayer:"Új játékos",playerName:"Játékos neve",add:"Hozzáadás",remove:"Eltávolít",selectPlayer:"Játékos kiválasztása",fine:"Tartozás rögzítése",undo:"Utolsó tartozás visszavonása",appearance:"Megjelenés",dark:"Sötét",light:"Világos",language:"Nyelv",amount:"Tartozás összege",currency:"Pénznem",save:"Mentés",empty:"Még nincs esemény.",noPlayers:"Még nincs játékos. Adj hozzá egyet!",confirmRemove:"Biztosan eltávolítod ezt a játékost? A hozzá tartozó előzmények is megmaradnak a naplóban.",saved:"Mentve!",added:"Játékos hozzáadva.",removed:"Játékos eltávolítva.",fineAdded:"Tartozás rögzítve.",fineUndone:"Utolsó tartozás visszavonva.",invalid:"Adj meg pozitív összeget.",backup:"Adatok exportálása",backupHelp:"Készíts biztonsági másolatot a játékosokról és az előzményekről.",import:"Biztonsági másolat visszaállítása",importConfirm:"A jelenlegi adatok lecserélődnek. Folytatod?",exported:"Biztonsági másolat letöltve.",imported:"Adatok visszaállítva.",welcome:"Üdv! Állítsd be az appot.",start:"Kezdés",currencyNote:"A korábban rögzített tartozások az eredeti összegükkel és pénznemükkel maradnak meg."},
- en:{tagline:"Your group's shared fund.",home:"Home",players:"Players",fund:"Fund",history:"History",settings:"Settings",footer:"One device • One group • One fund",total:"SHARED FUND",ranking:"Leaderboard",fines:"fines in total",per:"per occurrence",addPlayer:"Add player",playerName:"Player name",add:"Add player",remove:"Remove",selectPlayer:"Select player",fine:"Record fine",undo:"Undo last fine",appearance:"Appearance",dark:"Dark",light:"Light",language:"Language",amount:"Fine amount",currency:"Currency",save:"Save",empty:"No activity yet.",noPlayers:"No players yet. Add one!",confirmRemove:"Remove this player? Their existing history will remain in the log.",saved:"Saved!",added:"Player added.",removed:"Player removed.",fineAdded:"Fine recorded.",fineUndone:"Last fine undone.",invalid:"Enter a positive amount.",backup:"Export data",backupHelp:"Create a backup of players and activity.",import:"Restore backup",importConfirm:"Current data will be replaced. Continue?",exported:"Backup downloaded.",imported:"Data restored.",welcome:"Welcome! Set up your app.",start:"Get started",currencyNote:"Previously recorded fines keep their original amount and currency."},
- de:{tagline:"Die Kasse eurer Runde.",home:"Start",players:"Spieler",fund:"Kasse",history:"Verlauf",settings:"Einstellungen",footer:"Ein Gerät • Eine Runde • Eine Kasse",total:"GEMEINSAME KASSE",ranking:"Rangliste",fines:"Schulden insgesamt",per:"pro Mal",addPlayer:"Neuer Spieler",playerName:"Name des Spielers",add:"Hinzufügen",remove:"Entfernen",selectPlayer:"Spieler auswählen",fine:"Schuld eintragen",undo:"Letzte Schuld rückgängig machen",appearance:"Darstellung",dark:"Dunkel",light:"Hell",language:"Sprache",amount:"Betrag der Schuld",currency:"Währung",save:"Speichern",empty:"Noch keine Einträge.",noPlayers:"Noch keine Spieler. Füge einen hinzu!",confirmRemove:"Diesen Spieler wirklich entfernen? Seine Einträge bleiben im Verlauf.",saved:"Gespeichert!",added:"Spieler hinzugefügt.",removed:"Spieler entfernt.",fineAdded:"Schuld eingetragen.",fineUndone:"Letzte Schuld rückgängig gemacht.",invalid:"Gib einen positiven Betrag ein.",backup:"Daten exportieren",backupHelp:"Sichere Spieler und Verlauf.",import:"Sicherung wiederherstellen",importConfirm:"Die aktuellen Daten werden ersetzt. Fortfahren?",exported:"Sicherung heruntergeladen.",imported:"Daten wiederhergestellt.",currencyNote:"Früher eingetragene Schulden behalten Betrag und Währung.",welcome:"Willkommen! Stell die App ein.",start:"Los geht’s"}
+ hu:{tagline:"A társaságod kasszája.",home:"Főoldal",players:"Játékosok",fund:"Kassza",history:"Napló",settings:"Beállítások",footer:"Egy eszköz • Egy társaság • Egy kassza",total:"KÖZÖS KASSZA",ranking:"Ranglista",fines:"tartozás összesen",per:"alkalom",addPlayer:"Új játékos",playerName:"Játékos neve",add:"Hozzáadás",remove:"Eltávolít",selectPlayer:"Játékos kiválasztása",fine:"Tartozás rögzítése",undo:"Utolsó tartozás visszavonása",appearance:"Megjelenés",dark:"Sötét",light:"Világos",language:"Nyelv",amount:"Tartozás összege",currency:"Pénznem",save:"Mentés",empty:"Még nincs esemény.",noPlayers:"Még nincs játékos. Adj hozzá egyet!",confirmRemove:"Biztosan eltávolítod ezt a játékost? A hozzá tartozó előzmények is megmaradnak a naplóban.",saved:"Mentve!",added:"Játékos hozzáadva.",removed:"Játékos eltávolítva.",fineAdded:"Tartozás rögzítve.",fineUndone:"Utolsó tartozás visszavonva.",invalid:"Adj meg pozitív összeget.",backup:"Adatok exportálása",backupHelp:"Készíts biztonsági másolatot a játékosokról és az előzményekről.",import:"Biztonsági másolat visszaállítása",importConfirm:"A jelenlegi adatok lecserélődnek. Folytatod?",exported:"Biztonsági másolat letöltve.",imported:"Adatok visszaállítva.",resetAll:"Összes tartozás nullázása",reset1:"Biztosan lenullázod MINDENKI tartozását?",reset2:"Tényleg biztos? Ezt nem lehet visszavonni.",resetDone:"Minden tartozás lenullázva.",welcome:"Üdv! Állítsd be az appot.",start:"Kezdés",currencyNote:"A korábban rögzített tartozások az eredeti összegükkel és pénznemükkel maradnak meg."},
+ en:{tagline:"Your group's shared fund.",home:"Home",players:"Players",fund:"Fund",history:"History",settings:"Settings",footer:"One device • One group • One fund",total:"SHARED FUND",ranking:"Leaderboard",fines:"fines in total",per:"per occurrence",addPlayer:"Add player",playerName:"Player name",add:"Add player",remove:"Remove",selectPlayer:"Select player",fine:"Record fine",undo:"Undo last fine",appearance:"Appearance",dark:"Dark",light:"Light",language:"Language",amount:"Fine amount",currency:"Currency",save:"Save",empty:"No activity yet.",noPlayers:"No players yet. Add one!",confirmRemove:"Remove this player? Their existing history will remain in the log.",saved:"Saved!",added:"Player added.",removed:"Player removed.",fineAdded:"Fine recorded.",fineUndone:"Last fine undone.",invalid:"Enter a positive amount.",backup:"Export data",backupHelp:"Create a backup of players and activity.",import:"Restore backup",importConfirm:"Current data will be replaced. Continue?",exported:"Backup downloaded.",imported:"Data restored.",resetAll:"Reset all debts",reset1:"Reset EVERYONE’s debts to zero?",reset2:"Are you really sure? This cannot be undone.",resetDone:"All debts reset.",welcome:"Welcome! Set up your app.",start:"Get started",currencyNote:"Previously recorded fines keep their original amount and currency."},
+ de:{tagline:"Die Kasse eurer Runde.",home:"Start",players:"Spieler",fund:"Kasse",history:"Verlauf",settings:"Einstellungen",footer:"Ein Gerät • Eine Runde • Eine Kasse",total:"GEMEINSAME KASSE",ranking:"Rangliste",fines:"Schulden insgesamt",per:"pro Mal",addPlayer:"Neuer Spieler",playerName:"Name des Spielers",add:"Hinzufügen",remove:"Entfernen",selectPlayer:"Spieler auswählen",fine:"Schuld eintragen",undo:"Letzte Schuld rückgängig machen",appearance:"Darstellung",dark:"Dunkel",light:"Hell",language:"Sprache",amount:"Betrag der Schuld",currency:"Währung",save:"Speichern",empty:"Noch keine Einträge.",noPlayers:"Noch keine Spieler. Füge einen hinzu!",confirmRemove:"Diesen Spieler wirklich entfernen? Seine Einträge bleiben im Verlauf.",saved:"Gespeichert!",added:"Spieler hinzugefügt.",removed:"Spieler entfernt.",fineAdded:"Schuld eingetragen.",fineUndone:"Letzte Schuld rückgängig gemacht.",invalid:"Gib einen positiven Betrag ein.",backup:"Daten exportieren",backupHelp:"Sichere Spieler und Verlauf.",import:"Sicherung wiederherstellen",importConfirm:"Die aktuellen Daten werden ersetzt. Fortfahren?",exported:"Sicherung heruntergeladen.",imported:"Daten wiederhergestellt.",currencyNote:"Früher eingetragene Schulden behalten Betrag und Währung.",resetAll:"Alle Schulden auf null setzen",reset1:"Schulden von ALLEN auf null setzen?",reset2:"Wirklich sicher? Das kann nicht rückgängig gemacht werden.",resetDone:"Alle Schulden auf null gesetzt.",welcome:"Willkommen! Stell die App ein.",start:"Los geht’s"}
 };
 function locale(){return {hu:"hu-HU",en:"en-US",de:"de-DE"}[state.lang] || "hu-HU";}
 function loadState(){
@@ -36,10 +36,11 @@ function money(amount,currency){
   return currency==="HUF" ? `${formatted} ${symbol}` : `${symbol}${formatted}`;
 }
 function allTotals(){
-  const totals={HUF:0,EUR:0,USD:0};
+  const totals={HUF:0,EUR:0,USD:0,GBP:0};
   state.players.forEach(p=>p.fines.forEach(f=>totals[f.currency]=(totals[f.currency]||0)+f.amount));
   return totals;
 }
+function playerTotals(p){const t={HUF:0,EUR:0,USD:0,GBP:0};p.fines.forEach(f=>t[f.currency]=(t[f.currency]||0)+f.amount);return t;}
 function totalFineCount(){return state.players.reduce((n,p)=>n+p.fines.length,0);}
 function applyTheme(){
   document.documentElement.dataset.theme=state.theme;
@@ -67,15 +68,21 @@ function render(){
 function renderHome(){
   const totals=allTotals();
   const totalBlocks=Object.entries(totals).filter(([,v])=>v>0);
-  const ranking=[...state.players].sort((a,b)=>b.fines.length-a.fines.length);
+  const order=[state.currency,...Object.keys(currencies).filter(c=>c!==state.currency)];
+  const ranking=[...state.players].sort((a,b)=>{const x=playerTotals(a),y=playerTotals(b);for(const c of order){if(x[c]!==y[c])return y[c]-x[c];}return 0;});
   content.innerHTML=`
     <div class="hero"><div class="eyebrow">${tr("total")}</div>
       ${totalBlocks.length?totalBlocks.map(([c,v])=>`<div class="amount-big">${money(v,c)}</div>`).join(""):`<div class="amount-big">${money(0,state.currency)}</div>`}
       <div class="muted">${totalFineCount()} ${tr("fines")}</div>
     </div>
     <h2>${tr("ranking")}</h2>
-    ${ranking.length?ranking.map((p,i)=>`<div class="card row"><span class="rank">${i+1}.</span><span class="avatar">${p.avatar}</span><span class="name">${escapeHtml(p.name)}</span><span class="money">${p.fines.length}×</span></div>`).join(""):`<div class="empty">${tr("noPlayers")}</div>`}
+    ${ranking.length?ranking.map((p,i)=>`<div class="card row"><span class="rank">${i+1}.</span><span class="avatar">${p.avatar}</span><span class="name">${escapeHtml(p.name)}</span><span class="money amounts">${Object.entries(playerTotals(p)).filter(([,v])=>v>0).map(([c,v])=>money(v,c)).join("<br>") || money(0,state.currency)}</span></div>`).join(""):`<div class="empty">${tr("noPlayers")}</div>`}
+    <button class="btn danger full" id="resetAll" ${totalFineCount()?"":"disabled"}>${tr("resetAll")}</button>
   `;
+  $("#resetAll").onclick=()=>{
+    if(!confirm(tr("reset1"))||!confirm(tr("reset2")))return;
+    state.players.forEach(p=>p.fines=[]); log(tr("resetDone")); save(); renderHome(); toast(tr("resetDone"));
+  };
 }
 function renderPlayers(){
   content.innerHTML=`
@@ -100,7 +107,7 @@ function renderFund(){
   if(!state.players.length){content.innerHTML=`<div class="empty">${tr("noPlayers")}</div>`;return;}
   if(!state.players.some(p=>p.id===selectedPlayer)) selectedPlayer=state.players[0].id;
   const p=state.players.find(x=>x.id===selectedPlayer);
-  const sums={HUF:0,EUR:0,USD:0}; p.fines.forEach(f=>sums[f.currency]+=f.amount);
+  const sums={HUF:0,EUR:0,USD:0,GBP:0}; p.fines.forEach(f=>sums[f.currency]+=f.amount);
   content.innerHTML=`
     <h2>${tr("fund")}</h2>
     <div class="field"><label for="playerSelect">${tr("selectPlayer")}</label><select id="playerSelect">${state.players.map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${x.avatar} ${escapeHtml(x.name)}</option>`).join("")}</select></div>
@@ -108,13 +115,13 @@ function renderFund(){
       ${Object.entries(sums).filter(([,v])=>v>0).map(([c,v])=>`<div class="amount-big">${money(v,c)}</div>`).join("") || `<div class="amount-big">${money(0,state.currency)}</div>`}
       <div class="muted">${p.fines.length} ${tr("fines")}</div>
     </div>
-    <div class="card"><div class="muted">${tr("amount")}: <strong>${money(Number(state.fineAmount),state.currency)}</strong></div>
+    <div class="card"><div class="field"><label for="debtAmount">${tr("amount")} (${currencies[state.currency]})</label><input id="debtAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
       <button class="btn full" id="recordFine">${tr("fine")}</button>
       <button class="btn secondary full" id="undoFine" ${p.fines.length?"":"disabled"}>${tr("undo")}</button>
     </div>`;
   $("#playerSelect").addEventListener("change",e=>{selectedPlayer=Number(e.target.value);renderFund();});
   $("#recordFine").addEventListener("click",()=>{
-    const amount=Number(state.fineAmount); if(!Number.isFinite(amount)||amount<=0){toast(tr("invalid"));return;}
+    const amount=Number($("#debtAmount").value.replace(/\s/g,"").replace(",",".")); if(!Number.isFinite(amount)||amount<=0){toast(tr("invalid"));return;}
     const fine={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount,currency:state.currency,time:Date.now()};
     p.fines.push(fine); log(`${p.avatar} ${p.name}: +${money(amount,state.currency)}`); save(); renderFund(); toast(tr("fineAdded"));
   });
@@ -138,15 +145,14 @@ function renderSettings(){
       <button class="btn ${state.lang==="de"?"":"secondary"}" id="deLang">🇩🇪 Deutsch</button>
     </div></div>
     <div class="card setting-group">
-      <h3>${tr("amount")}</h3>
-      <div class="field"><label for="fineAmount">${tr("amount")}</label><input id="fineAmount" type="number" min="0.01" step="0.01" value="${escapeAttr(state.fineAmount)}"></div>
-      <div class="field"><label for="currency">${tr("currency")}</label><select id="currency">
+      <h3>${tr("currency")}</h3>
+      <div class="field"><select id="currency">
         <option value="HUF" ${state.currency==="HUF"?"selected":""}>🇭🇺 Forint (HUF · Ft)</option>
         <option value="EUR" ${state.currency==="EUR"?"selected":""}>🇪🇺 Euro (EUR · €)</option>
         <option value="USD" ${state.currency==="USD"?"selected":""}>🇺🇸 Dollar (USD · $)</option>
+        <option value="GBP" ${state.currency==="GBP"?"selected":""}>🇬🇧 Font (GBP · £)</option>
       </select></div>
       <div class="muted">${tr("currencyNote")}</div>
-      <button class="btn full" id="saveSettings">${tr("save")}</button>
     </div>
     <div class="card setting-group"><h3>${tr("backup")}</h3><div class="muted">${tr("backupHelp")}</div>
       <button class="btn secondary full" id="exportData">${tr("backup")}</button>
@@ -158,16 +164,10 @@ function renderSettings(){
   $("#lightMode").onclick=()=>{state.theme="light";save();renderSettings();};
   $("#huLang").onclick=()=>{state.lang="hu";save();renderSettings();};
   $("#enLang").onclick=()=>{state.lang="en";save();renderSettings();};
-  $("#saveSettings").onclick=()=>{
-    const n=Number($("#fineAmount").value); if(!Number.isFinite(n)||n<=0){toast(tr("invalid"));return;}
-    state.fineAmount=n;state.currency=$("#currency").value;save();renderSettings();toast(tr("saved"));
-  };
   $("#deLang").onclick=()=>{state.lang="de";save();renderSettings();};
-  $("#fineAmount").onchange=e=>{const n=Number(e.target.value);if(Number.isFinite(n)&&n>0){state.fineAmount=n;save();}};
   $("#currency").onchange=e=>{state.currency=e.target.value;save();};
   if(!state.setupDone) $("#finishSetup").onclick=()=>{
-    const n=Number($("#fineAmount").value); if(!Number.isFinite(n)||n<=0){toast(tr("invalid"));return;}
-    state.fineAmount=n;state.setupDone=true;save();setPage("home");
+    state.setupDone=true;save();setPage("home");
   };
   $("#exportData").onclick=()=>{
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
