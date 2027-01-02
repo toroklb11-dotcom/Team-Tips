@@ -1,28 +1,48 @@
-# Team Tips V2 – telepíthető iPhone PWA
+# Team Tips 🐷 with Tipi
 
-## Mi van ebben a csomagban?
-- Reszponzív Team Tips felület a korábban kialakított arculattal
-- Sötét/világos téma, magyar/angol/német nyelv, beállítás első indításkor
-- Játékosok hozzáadása és eltávolítása, avatarok
-- Tartozások rögzítése és utolsó tartozás visszavonása
-- HUF/EUR/USD/GBP pénznem, tartozásonként egyedi összeg, teljes nullázás
-- Korábbi tartozások megőrzik az eredeti összeget és pénznemet
-- Helyi mentés a böngészőben, előzmények
-- JSON biztonsági mentés export/import
-- PWA manifest és offline service worker
+[English](#english) | [Magyar](#magyar) | [Deutsch](#deutsch)
 
-## Fontos
-Ez egy egyszemélyes, egy eszközön használható első PWA-verzió. Az adatok az adott böngésző helyi tárhelyén maradnak. Böngészőadatok törlése előtt készíts biztonsági mentést. Nincs felhős szinkronizálás vagy felhasználói fiók.
+## English
 
-## Közzététel
-A PWA telepítéséhez HTTPS-en kell elérhetővé tenni a mappát. Töltsd fel például GitHub Pages vagy Netlify szolgáltatásra. A `index.html` legyen a webhely gyökérfájlja.
+**Your group's piggy bank.** Team Tips is a simple, playful app for keeping track of who owes what to the shared fund. Add your players, pick an avatar for each and record a debt in seconds.
 
-## Telepítés iPhone-ra
-1. Nyisd meg a közzétett HTTPS webcímet Safariban.
-2. Nyomd meg a Megosztás ikont.
-3. Válaszd a „Főképernyőhöz adás” lehetőséget.
-4. Ha megjelenik, kapcsold be a „Megnyitás webalkalmazásként” opciót.
-5. Koppints a Hozzáadás gombra.
+- Any amount for any player, in HUF, EUR, USD or GBP
+- A leaderboard where the player with the smallest debt wears the crown
+- The shared fund total at a glance
+- Undo the last entry, or reset all debts with one confirmation
+- Activity log, light and dark mode, backup and restore
+- Install it on your phone and use it offline
 
-## Fejlesztői előnézet
-A PWA service worker működéséhez localhost vagy HTTPS szükséges. A fájl közvetlen megnyitása (`file://`) csak részleges előnézetre jó.
+Meet Tipi, the purple TT piggy: Tipi catches coins, dozes off when you're away, follows your taps and breaks apart when all debts are cleared.
+
+No account needed. Your data stays on your own device.
+
+## Magyar
+
+**A társaságod perselye.** A Team Tips egy egyszerű, játékos app, amivel követheted, ki mennyivel tartozik a közös kasszába. Add hozzá a játékosokat, válassz nekik avatart, és pár másodperc alatt rögzítheted a tartozást.
+
+- Bármilyen összeg bármelyik játékosnak, HUF, EUR, USD vagy GBP pénznemben
+- Ranglista, ahol a legkisebb tartozó kapja a koronát
+- A közös kassza egy pillantással
+- Utolsó tétel visszavonása, vagy minden tartozás nullázása egy megerősítéssel
+- Napló, világos és sötét mód, biztonsági mentés és visszaállítás
+- Telefonra telepíthető, offline is működik
+
+Ismerd meg Tipit, a lila TT malacot: elkapja az érméket, elalszik, ha magára hagyod, követi a koppintásaidat, és darabokra törik, amikor minden tartozást lenulláznak.
+
+Nem kell fiók. Az adatok a saját eszközödön maradnak.
+
+## Deutsch
+
+**Das Sparschwein eurer Runde.** Team Tips ist eine einfache, verspielte App, mit der ihr seht, wer wie viel in die gemeinsame Kasse schuldet. Spieler hinzufügen, Avatar wählen und die Schuld in Sekunden eintragen.
+
+- Beliebige Beträge für jeden Spieler, in HUF, EUR, USD oder GBP
+- Eine Rangliste, in der die kleinste Schuld die Krone bekommt
+- Der Stand der gemeinsamen Kasse auf einen Blick
+- Letzten Eintrag rückgängig machen oder alle Schulden mit einer Bestätigung auf null setzen
+- Verlauf, heller und dunkler Modus, Sicherung und Wiederherstellung
+- Auf dem Handy installierbar und offline nutzbar
+
+Tipi, das lila TT-Schweinchen, fängt Münzen, döst ein, wenn du weg bist, folgt deinen Fingertipps und zerbricht, wenn alle Schulden gelöscht werden.
+
+Kein Konto nötig. Die Daten bleiben auf deinem Gerät.
